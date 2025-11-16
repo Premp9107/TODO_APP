@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Edit Task{% endblock %}
+
+{% block content %}
+<div class="task-box">
+    <h2>Edit Task</h2>
+
+    <form method="POST" class="edit-form">
+
+        <!-- Task Title -->
+        <label>Title</label>
+        <input type="text" name="title" value="{{ task.title }}" required>
+
+        <!-- Priority -->
+        <label>Priority</label>
+        <select name="priority">
+            <option {% if task.priority == 'High' %}selected{% endif %}>High</option>
+            <option {% if task.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option {% if task.priority == 'Low' %}selected{% endif %}>Low</option>
+        </select>
+
+        <!-- Category -->
+        <label>Category</label>
+        <select name="category">
+            <option {% if task.category == 'General' %}selected{% endif %}>General</option>
+            <option {% if task.category == 'Work' %}selected{% endif %}>Work</option>
+            <option {% if task.category == 'Study' %}selected{% endif %}>Study</option>
+            <option {% if task.category == 'Personal' %}selected{% endif %}>Personal</option>
+        </select>
+
+        <!-- Deadline -->
+        <label>Deadline</label>
+        <input type="date" name="deadline" value="{{ task.deadline }}">
+
+        <!-- Update Button -->
+        <button class="btn">Update</button>
+
+        <!-- Cancel Button -->
+        <a href="{{ url_for('tasks.view_task') }}" class="btn btn-delete" style="margin-left:10px;">Cancel</a>
+
+    </form>
+</div>
+{% endblock %}
+

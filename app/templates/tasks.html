@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div class="task-box">
+
+    <!-- ============================
+         PROGRESS BAR
+    ============================= -->
+    <div class="progress-container">
+        <span>Progress: {{ completed }} / {{ total_tasks }}</span>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress }}%;"></div>
+        </div>
+    </div>
+
+    <!-- ============================
+         SEARCH + FILTERS + ADD TASK
+    ============================= -->
+    <div class="top-controls">
+
+        <!-- SEARCH BAR -->
+        <form method="GET" class="control-form">
+            <input type="text" name="q" placeholder="Search..." value="{{ q }}">
+            <button class="btn">🔍</button>
+        </form>
+
+        <!-- CATEGORY FILTER -->
+        <form method="GET" class="control-form">
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Work" {% if category_filter == 'Work' %}selected{% endif %}>Work</option>
+                <option value="Study" {% if category_filter == 'Study' %}selected{% endif %}>Study</option>
+                <option value="Personal" {% if category_filter == 'Personal' %}selected{% endif %}>Personal</option>
+                <option value="General" {% if category_filter == 'General' %}selected{% endif %}>General</option>
+            </select>
+            <button class="btn">Filter</button>
+        </form>
+
+        <!-- ADD NEW TASK -->
+        <form action="{{ url_for('tasks.add_task') }}" method="POST" class="control-form add-form">
+            <input type="text" name="title" placeholder="New task" required>
+
+            <select name="priority">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <select name="category">
+                <option>General</option>
+                <option>Work</option>
+                <option>Study</option>
+                <option>Personal</option>
+            </select>
+
+            <input type="date" name="deadline">
+
+            <button class="btn">Add</button>
+        </form>
+
+    </div>
+
+    <!-- ============================
+         BULK BUTTONS
+    ============================= -->
+    {% if tasks %}
+    <div class="bulk-buttons">
+        <form method="POST" action="{{ url_for('tasks.clear_tasks') }}"
+              onsubmit="return confirm('Clear ALL tasks?')">
+            <button class="btn btn-warn">🗑 Clear All</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('tasks.mark_all_done') }}">
+            <button class="btn btn-success">✔ Mark All Done</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- ============================
+         TASK TABLE
+    ============================= -->
+    {% if tasks %}
+    <table class="tasks-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Category</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Next</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in tasks %}
+            <tr class="{% if task.is_overdue() %}overdue{% endif %}">
+                <td>{{ loop.index }}</td>
+                <td>{{ task.title }}</td>
+
+                <td>
+                    <span class="tag {{ task.priority|lower }}">{{ task.priority }}</span>
+                </td>
+
+                <td>
+                    <span class="tag category">{{ task.category }}</span>
+                </td>
+
+                <td>
+                    {% if task.deadline %}
+                        {{ task.deadline }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    <span class="badge {{ task.status|lower }}">{{ task.status }}</span>
+                </td>
+
+                <td>
+                    <form method="POST" action="{{ url_for('tasks.toggle_status', task_id=task.id) }}">
+                        <button class="btn-small">⟳</button>
+                    </form>
+                </td>
+
+                <td>
+                    <a href="{{ url_for('tasks.edit_task', task_id=task.id) }}"
+                       class="btn-small btn-edit">✏</a>
+                </td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+                          onsubmit="return confirm('Delete this task?')">
+                        <button class="btn-small btn-delete">🗑</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- ============================
+         PAGINATION
+    ============================= -->
+    <div class="pagination">
+        {% for p in range(1, total_pages + 1) %}
+            <a href="?page={{ p }}{% if q %}&q={{ q }}{% endif %}"
+               class="page-btn {% if p == page %}active{% endif %}">
+               {{ p }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% else %}
+        <p>No tasks yet. Add one above!</p>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,326 @@
+/* ------------------------------
+   THEME VARIABLES
+------------------------------ */
+:root {
+    --bg: #1e1e1e;
+    --bg-alt: #252526;
+    --text: #e5e5e5;
+    --text-muted: #bbbbbb;
+    --primary: #0a84ff;
+    --primary-hover: #006edc;
+    --danger: #ff4d4d;
+    --danger-hover: #d93636;
+    --success: #2ecc71;
+    --warn: #ffb84d;
+    --card: #2d2d30;
+    --border: #3c3c3c;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+    --bg: #f2f2f2;
+    --bg-alt: #ffffff;
+    --text: #222;
+    --text-muted: #444;
+    --primary: #0066ff;
+    --primary-hover: #004ec2;
+    --danger: #ff3535;
+    --danger-hover: #d02525;
+    --success: #28a745;
+    --warn: #ff9900;
+    --card: #ffffff;
+    --border: #cccccc;
+}
+
+/* ------------------------------
+   GLOBAL STYLES
+------------------------------ */
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Segoe UI", sans-serif;
+    color: var(--text);
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ------------------------------
+   HEADER
+------------------------------ */
+header {
+    background: linear-gradient(to right, #0a84ff, #6a00ff);
+    padding: 18px 0;
+    color: white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+nav a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+.theme-btn {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    font-size: 20px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ------------------------------
+   FLASH MESSAGES
+------------------------------ */
+.flash {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+.flash.success { background: rgba(46, 204, 113, 0.2); color: var(--success); }
+.flash.danger  { background: rgba(255, 77, 77, 0.2); color: var(--danger); }
+.flash.info    { background: rgba(0, 136, 255, 0.2); color: var(--primary); }
+
+/* ------------------------------
+   TASK BOX CARD
+------------------------------ */
+.task-box {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    margin-top: 25px;
+}
+
+/* ------------------------------
+   FORMS
+------------------------------ */
+
+input, select {
+    background: var(--bg-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--primary);
+}
+
+.btn {
+    background: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    background: var(--success);
+}
+
+.btn-warn {
+    background: var(--warn);
+    color: black;
+}
+
+.btn-delete {
+    background: var(--danger);
+}
+
+.btn-delete:hover {
+    background: var(--danger-hover);
+}
+
+.btn-small {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    background: var(--primary-hover);
+}
+
+.btn-edit {
+    background: #823cff;
+}
+
+.btn-edit:hover {
+    background: #6927d4;
+}
+
+/* ------------------------------
+   TABLE
+------------------------------ */
+
+.tasks-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tasks-table th {
+    background: var(--bg-alt);
+    padding: 12px;
+    border-bottom: 2px solid var(--border);
+}
+
+.tasks-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Overdue task row */
+.overdue {
+    background: rgba(255, 77, 77, 0.1);
+}
+
+/* ------------------------------
+   BADGES & TAGS
+------------------------------ */
+.badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+}
+
+.badge.pending  { background: #ffaa00; color: black; }
+.badge.working  { background: #0099cc; }
+.badge.done     { background: #28a745; }
+
+.tag {
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+}
+
+.tag.high    { background: #ff4d4d; }
+.tag.medium  { background: #ffaa00; color: black; }
+.tag.low     { background: #1abc9c; }
+
+.category {
+    background: #6a00ff;
+}
+
+/* ------------------------------
+   PROGRESS BAR
+------------------------------ */
+.progress-container {
+    margin-bottom: 20px;
+}
+
+.progress-container span {
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.progress-bar {
+    height: 10px;
+    width: 100%;
+    background: var(--bg-alt);
+    margin-top: 6px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* ------------------------------
+   CONTROLS
+------------------------------ */
+
+.top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.control-form {
+    display: flex;
+    gap: 8px;
+}
+
+.add-form {
+    flex: 1;
+}
+
+/* ------------------------------
+   PAGINATION
+------------------------------ */
+.pagination {
+    margin-top: 20px;
+}
+
+.page-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--bg-alt);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    margin-right: 5px;
+}
+
+.page-btn.active {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    margin-top: 40px;
+}
